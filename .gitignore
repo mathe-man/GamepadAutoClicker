@@ -1,0 +1,7 @@
+#IDE files
+.idea
+.vs
+.vscode
+
+# Python virtual environment
+.venv
