@@ -14,7 +14,7 @@ def press_button(button: vg.XUSB_BUTTON, duration: float = 0.05, controller: VGa
     controller.press_button(button)  # Press
     controller.update() # Send the 'button pressed' state
 
-    wait(0.05) # Simulate the button being held down for a (short) moment
+    wait(duration) # Simulate the button being held down for a (short) moment
 
     controller.release_button(button) # Release
     controller.update() # Send the 'button released' state
