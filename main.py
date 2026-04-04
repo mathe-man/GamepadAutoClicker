@@ -22,7 +22,27 @@ def press_button(button: vg.XUSB_BUTTON, duration: float = 0.05, controller: vg.
     print(f"Pressed {button} for {duration} seconds")
 
 
-gamepad.
+def left_joystick_move(x: float, y: float, duration: float = 0.05, controller: vg.VX360Gamepad = gamepad):
+    controller.left_joystick(x_value=x, y_value=y) # Move the left joystick to the specified position
+    controller.update() # Send the 'joystick moved' state
+
+    wait(duration) # Simulate the joystick being held in that position for a moment
+
+    controller.left_joystick(x_value=0, y_value=0) # Return the joystick to the neutral position
+    controller.update() # Send the 'joystick released' state
+
+    print(f"Moved left joystick to ({x}, {y}) for {duration} seconds")
+
+def right_joystick_move(x: float, y: float, duration: float = 0.05, controller: vg.VX360Gamepad = gamepad):
+    controller.right_joystick(x_value=x, y_value=y) # Move the right joystick to the specified position
+    controller.update() # Send the 'joystick moved' state
+
+    wait(duration) # Simulate the joystick being held in that position for a moment
+
+    controller.right_joystick(x_value=0, y_value=0) # Return the joystick to the neutral position
+    controller.update() # Send the 'joystick released' state
+
+    print(f"Moved right joystick to ({x}, {y}) for {duration} seconds")
 
 while True:
 
