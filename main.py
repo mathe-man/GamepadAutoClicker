@@ -10,7 +10,7 @@ gamepad = vg.VX360Gamepad()
 def wait(duration: float):
     time.sleep(duration)
 
-def press_button(button: vg.XUSB_BUTTON, duration: float = 0.05, controller: VGamepad.VX360Gamepad = gamepad):
+def press_button(button: vg.XUSB_BUTTON, duration: float = 0.05, controller: vg.VX360Gamepad = gamepad):
     controller.press_button(button)  # Press
     controller.update() # Send the 'button pressed' state
 
