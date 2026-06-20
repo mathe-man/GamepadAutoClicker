@@ -1,51 +1,164 @@
-import time
-import vgamepad as vg
-from vgamepad.lin.virtual_gamepad import VGamepad
+from vgamepad import XUSB_BUTTON
 
-# Create a virtual Xbox 360 gamepad
-# This device will appear in Windows as a real controller
-gamepad = vg.VX360Gamepad()
+from controller import *
 
-# Short for time.sleep, to make the code more readable
-def wait(duration: float):
-    time.sleep(duration)
+def idle(controller) -> None:
 
-def press_button(button: vg.XUSB_BUTTON, duration: float = 0.05, controller: vg.VX360Gamepad = gamepad):
-    controller.press_button(button)  # Press
-    controller.update() # Send the 'button pressed' state
+    while True:
 
-    wait(duration) # Simulate the button being held down for a (short) moment
-
-    controller.release_button(button) # Release
-    controller.update() # Send the 'button released' state
-
-    print(f"Pressed {button} for {duration} seconds")
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_DPAD_LEFT)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_LEFT_THUMB)
+        wait(5)
 
 
-def left_joystick_move(x: float, y: float, duration: float = 0.05, controller: vg.VX360Gamepad = gamepad):
-    controller.left_joystick(x_value=x, y_value=y) # Move the left joystick to the specified position
-    controller.update() # Send the 'joystick moved' state
+def farm(controller) -> None:
 
-    wait(duration) # Simulate the joystick being held in that position for a moment
+    while True:
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_A)
+        wait(5)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_LEFT_THUMB)
+        wait(1)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_Y)
 
-    controller.left_joystick(x_value=0, y_value=0) # Return the joystick to the neutral position
-    controller.update() # Send the 'joystick released' state
+        wait(2)
 
-    print(f"Moved left joystick to ({x}, {y}) for {duration} seconds")
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_A)
 
-def right_joystick_move(x: float, y: float, duration: float = 0.05, controller: vg.VX360Gamepad = gamepad):
-    controller.right_joystick(x_value=x, y_value=y) # Move the right joystick to the specified position
-    controller.update() # Send the 'joystick moved' state
+        wait(1)
 
-    wait(duration) # Simulate the joystick being held in that position for a moment
+        controller.left_joystick_move(0, -1)
+        wait(0.5)
 
-    controller.right_joystick(x_value=0, y_value=0) # Return the joystick to the neutral position
-    controller.update() # Send the 'joystick released' state
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_A)
+        wait(2)
 
-    print(f"Moved right joystick to ({x}, {y}) for {duration} seconds")
+        controller.left_joystick_move(0, -1)
+        wait(0.4)
+        controller.left_joystick_move(0, -1)
+        wait(0.4)
+        controller.left_joystick_move(0, -1)
+        wait(0.4)
+        controller.left_joystick_move(0, -1)
+        wait(0.4)
+        controller.left_joystick_move(0, -1)
+        wait(0.4)
+        controller.left_joystick_move(0, -1)
+        wait(0.4)
+        controller.left_joystick_move(0, -1)
+        wait(0.4)
+        controller.left_joystick_move(0, -1)
+        wait(0.5)
 
-while True:
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_A)
+        wait(0.4)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_B)
+        wait(2)
 
-    press_button(vg.XUSB_BUTTON.XUSB_GAMEPAD_Y)
-    press_button(vg.XUSB_BUTTON.XUSB_GAMEPAD_DPAD_LEFT)
-    wait(0.9)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_Y)
+        wait(1)
+
+        controller.left_joystick_move(0, -1)
+        wait(1)
+
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_A)
+
+        wait(100)
+
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_A)
+        wait(1)
+
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_A)
+        """
+        controller.left_joystick_move(-1, 0)
+        wait(0.1)
+        controller.left_joystick_move(-1, 0)
+        wait(0.1)
+        controller.left_joystick_move(-1, 0)
+        wait(0.1)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_A)
+        """
+        wait(30)
+
+        controller.left_joystick_move(0, 1)
+        wait(1)
+        controller.left_joystick_move(0, 1)
+        wait(1)
+        controller.left_joystick_move(0, 1)
+        wait(1)
+
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_A)
+        wait(2)
+
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_RIGHT_SHOULDER)
+        wait(1)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_A)
+        wait(1)
+
+        controller.right_joystick_move(0, -1, duration=6)
+        wait(1)
+
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_A)
+        wait(1)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_A)
+        wait(1)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_B)
+        wait(2)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_A)
+
+        wait(50)
+
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_X)
+
+        controller._start_button(XUSB_BUTTON.XUSB_GAMEPAD_LEFT_SHOULDER)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_B)
+        controller._stop_button(XUSB_BUTTON.XUSB_GAMEPAD_LEFT_SHOULDER)
+
+        wait(4)
+
+        #####
+
+        controller._start_button(XUSB_BUTTON.XUSB_GAMEPAD_RIGHT_THUMB)
+        wait(0.1)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_DPAD_UP)
+        wait(0.1)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_DPAD_UP)
+        wait(0.1)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_DPAD_UP)
+        wait(0.1)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_DPAD_UP)
+        wait(0.1)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_DPAD_UP)
+        wait(0.1)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_DPAD_UP)
+        wait(0.1)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_DPAD_UP)
+        wait(0.1)
+        controller._stop_button(XUSB_BUTTON.XUSB_GAMEPAD_DPAD_UP)
+
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_START)
+
+        wait(1)
+
+        controller.left_joystick_move(0, -1)
+        wait(0.5)
+        controller.left_joystick_move(0, -1)
+        wait(0.5)
+
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_A)
+        wait(1)
+
+        controller.left_joystick_move(0, -1)
+        wait(0.5)
+        controller.press_button(XUSB_BUTTON.XUSB_GAMEPAD_A)
+
+        wait(15)
+
+if __name__ == "__main__":
+
+    c = Controller(0.15)
+    wait(5)
+
+    idle(c)
+
+
+
